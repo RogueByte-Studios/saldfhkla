@@ -1,0 +1,6 @@
+{
+  "name": "RogueByte Studios",
+  "description": "Independent game development studio crafting immersive, story-driven horror and mystery worlds for PC and mobile.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

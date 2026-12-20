@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-rb-bg: #08090c;
+  --color-rb-surface: #0e1015;
+  --color-rb-panel: #141720;
+  --color-rb-border: #232834;
+  --color-rb-border-strong: #32394a;
+  --color-rb-text: #f2f4f8;
+  --color-rb-muted: #9aa3b5;
+  --color-rb-subtle: #6e7789;
+  --color-rb-accent: #a78bfa;
+  --color-rb-accent-hover: #c4b5fd;
+  --color-rb-accent-ink: #0a0910;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-rb-bg);
+    color: var(--color-rb-text);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-rb-bg);
+    color: var(--color-rb-text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-rb-accent);
+    outline-offset: 2px;
+  }
+}
+
+.rb-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.rb-cube-float {
+  animation: rb-float 7s ease-in-out infinite;
+}
+
+@keyframes rb-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.rb-scanline {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+.rb-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: rb-marquee 32s linear infinite;
+}
+
+@keyframes rb-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-cube-float,
+  .rb-marquee-track {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
